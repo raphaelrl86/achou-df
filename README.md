@@ -12,16 +12,36 @@ Aplicação front-end de busca unificada de imóveis para Brasília e Distrito F
 - Links de busca para DFimóveis, 61 Imóveis, Imoble, OLX, ZAP Imóveis e QuintoAndar.
 - Layout responsivo para desktop e celular.
 
+## Backend seguro
+
+O app agora inclui `backend/server.py`, que:
+
+- expõe `GET /api/search` e `GET /api/health`;
+- consulta somente endpoints configurados pelo operador (`PROPERTY_FEED_URLS` e `PARTNER_API_URL`);
+- normaliza feeds JSON de imobiliárias e respostas comuns de APIs de parceiros;
+- envia filtros de Brasília para a API parceira;
+- mantém `PARTNER_API_TOKEN` exclusivamente no servidor;
+- aplica timeout e cache curto para proteger o app e os provedores;
+- não faz scraping de portais nem contorna autenticação ou termos de uso.
+
+Copie `.env.example` para `.env` no servidor e preencha apenas integrações para as quais você tenha autorização contratual. Exemplo:
+
+```bash
+PROPERTY_FEED_URLS=https://parceiro.exemplo.com/feed.json
+PARTNER_API_URL=https://api.parceiro.exemplo.com/v1/properties
+PARTNER_API_TOKEN=token-do-servidor
+```
+
 ## Rodar localmente
 
 Como é um app estático, basta abrir `index.html` no navegador ou servir a pasta:
 
 ```bash
-python3 -m http.server 4173
+python3 backend/server.py
 ```
 
 Depois acesse `http://localhost:4173`.
 
 ## Próxima etapa para dados ao vivo
 
-Os portais são abertos por links parametrizados, pois scraping direto no navegador é bloqueado por CORS e pode contrariar os termos de uso de cada portal. Para resultados reais dentro do app, conecte um backend a APIs autorizadas, feeds de imobiliárias ou integrações de parceiros, mantendo as credenciais no servidor.
+Sem endpoints configurados, o front-end usa os cards demonstrativos para permitir desenvolvimento e demonstração. Para resultados reais, conecte feeds/API autorizados no `.env`; os portais públicos continuam disponíveis como links de descoberta, sem scraping direto no navegador.
