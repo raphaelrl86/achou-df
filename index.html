@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Busca unificada de imóveis para comprar ou alugar em Brasília e no Distrito Federal." />
+    <title>Achou DF — imóveis em Brasília</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Achou DF, início"><span class="brand-mark">⌂</span><span>achou<span class="brand-accent">df</span></span></a>
+      <nav class="header-nav" aria-label="Navegação principal">
+        <a href="#resultados">Explorar imóveis</a>
+        <a href="#fontes">Portais</a>
+        <a href="#como-funciona">Como funciona</a>
+      </nav>
+      <button class="saved-button" id="savedButton" type="button" aria-label="Ver imóveis salvos"><span>♡</span> Salvos <b id="savedCount">0</b></button>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Seu próximo endereço começa aqui</p>
+          <h1>Encontre seu lugar<br /><em>em Brasília.</em></h1>
+          <p class="hero-subtitle">Uma busca simples pelos melhores imóveis do DF, reunindo portais nacionais e imobiliárias que conhecem cada quadra.</p>
+        </div>
+        <div class="hero-illustration" aria-hidden="true"><div class="sun"></div><div class="building building-a"></div><div class="building building-b"></div><div class="building building-c"></div><div class="tree">♣</div></div>
+
+        <form class="search-panel" id="searchForm">
+          <div class="search-tabs" role="tablist" aria-label="Tipo de negócio">
+            <button class="search-tab active" type="button" data-operation="comprar" role="tab" aria-selected="true">Comprar</button>
+            <button class="search-tab" type="button" data-operation="alugar" role="tab" aria-selected="false">Alugar</button>
+          </div>
+          <div class="search-fields">
+            <label class="field field-location"><span>Localização</span><div class="input-wrap"><span class="pin">⌖</span><input id="location" value="Brasília, DF" autocomplete="off" /></div></label>
+            <label class="field"><span>Tipo de imóvel</span><select id="propertyType"><option value="todos">Todos os tipos</option><option>Apartamento</option><option>Casa</option><option>Kitnet / Studio</option><option>Comercial</option><option>Terreno</option></select></label>
+            <label class="field"><span>Faixa de preço</span><select id="priceRange"><option value="todos">Qualquer preço</option><option value="0-500000">Até R$ 500 mil</option><option value="500000-1000000">R$ 500 mil – R$ 1 mi</option><option value="1000000-99999999">Acima de R$ 1 mi</option></select></label>
+            <button class="search-button" type="submit"><span>⌕</span> Buscar imóveis</button>
+          </div>
+          <div class="advanced-row"><button type="button" id="advancedToggle" class="advanced-toggle">＋ Mais filtros</button><span id="searchSummary">Buscando em todos os portais</span></div>
+          <div class="advanced-fields" id="advancedFields" hidden>
+            <label class="field"><span>Quartos</span><select id="bedrooms"><option value="todos">Qualquer quantidade</option><option value="1">1+ quarto</option><option value="2">2+ quartos</option><option value="3">3+ quartos</option><option value="4">4+ quartos</option></select></label>
+            <label class="field"><span>Região</span><select id="region"><option value="todos">Todo o DF</option><option>Asa Sul</option><option>Asa Norte</option><option>Águas Claras</option><option>Lago Sul</option><option>Lago Norte</option><option>Guará</option><option>Taguatinga</option><option>Samambaia</option></select></label>
+          </div>
+        </form>
+      </section>
+
+      <section class="results-section" id="resultados">
+        <div class="section-heading"><div><p class="eyebrow">Uma seleção para começar</p><h2>Imóveis em destaque <span id="resultCount">6</span></h2></div><div class="sort-wrap"><span>Ordenar por</span><select id="sortSelect"><option value="relevance">Mais relevantes</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option></select></div></div>
+        <div class="results-layout"><div class="cards-grid" id="cardsGrid"></div><aside class="side-note"><div class="note-icon">⌕</div><h3>Busca inteligente para o DF</h3><p>Compare anúncios em um só lugar e abra a fonte original quando encontrar um imóvel que combina com você.</p><a href="#fontes">Ver todos os portais <span>→</span></a></aside></div>
+      </section>
+
+      <section class="portals-section" id="fontes"><div class="section-heading compact"><div><p class="eyebrow">Onde pesquisamos</p><h2>Os melhores portais do DF</h2></div><p class="portals-intro">Acesse uma busca já preparada para Brasília em cada plataforma.</p></div><div class="portal-grid" id="portalGrid"></div></section>
+
+      <section class="how-section" id="como-funciona"><div class="how-title"><p class="eyebrow">Sem complicação</p><h2>Do desejo ao endereço,<br /><em>em poucos cliques.</em></h2></div><div class="steps"><div class="step"><b>01</b><h3>Defina seu perfil</h3><p>Escolha comprar ou alugar e filtre por tipo, preço, quartos e região.</p></div><div class="step"><b>02</b><h3>Compare as opções</h3><p>Veja uma seleção inicial e descubra em quais portais cada oportunidade está.</p></div><div class="step"><b>03</b><h3>Fale com o anunciante</h3><p>Abra o anúncio original para conferir detalhes e entrar em contato com segurança.</p></div></div></section>
+    </main>
+    <footer><div class="brand"><span class="brand-mark">⌂</span><span>achou<span class="brand-accent">df</span></span></div><p>Busca de imóveis em Brasília e no Distrito Federal.</p><span>Feito para encontrar melhor.</span></footer>
+    <script src="app.js"></script>
+  </body>
+</html>
